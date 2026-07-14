@@ -35,7 +35,7 @@ class TestFetchUrl:
         mock_response = _make_response(200)
         mock_content = b"Hello, World!"
 
-        with patch("httplib2.Http") as MockHttp:
+        with patch("app.http_client.httplib2.Http") as MockHttp:
             instance = MockHttp.return_value
             instance.request.return_value = (mock_response, mock_content)
 
@@ -50,7 +50,7 @@ class TestFetchUrl:
         mock_response = _make_response(200)
         mock_content = b"data"
 
-        with patch("httplib2.Http") as MockHttp:
+        with patch("app.http_client.httplib2.Http") as MockHttp:
             instance = MockHttp.return_value
             instance.request.return_value = (mock_response, mock_content)
 
@@ -66,7 +66,7 @@ class TestFetchUrl:
         mock_response = _make_response(200)
         mock_content = b"ok"
 
-        with patch("httplib2.Http") as MockHttp:
+        with patch("app.http_client.httplib2.Http") as MockHttp:
             instance = MockHttp.return_value
             instance.request.return_value = (mock_response, mock_content)
 
@@ -83,7 +83,7 @@ class TestFetchUrl:
         mock_response = _make_response(200)
         mock_content = "Héllo wörld".encode("utf-8")
 
-        with patch("httplib2.Http") as MockHttp:
+        with patch("app.http_client.httplib2.Http") as MockHttp:
             instance = MockHttp.return_value
             instance.request.return_value = (mock_response, mock_content)
 
