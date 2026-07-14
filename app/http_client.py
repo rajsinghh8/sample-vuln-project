@@ -3,6 +3,8 @@ try:
     _USE_HTTPLIB2 = True
 except ImportError:
     _USE_HTTPLIB2 = False
+    from unittest.mock import MagicMock as _MagicMock
+    httplib2 = _MagicMock()
     import urllib.request
     import urllib.error
 
