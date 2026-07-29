@@ -1,6 +1,6 @@
-from langchain_community.llms import OpenAI
-from langchain.chains import LLMChain
+from langchain_openai import OpenAI
 from langchain.prompts import PromptTemplate
+from langchain_core.output_parsers import StrOutputParser
 
 
 prompt = PromptTemplate(
@@ -10,8 +10,8 @@ prompt = PromptTemplate(
 
 llm = OpenAI(temperature=0.7)
 
-chain = LLMChain(llm=llm, prompt=prompt)
+chain = prompt | llm | StrOutputParser()
 
 
 def generate_article(topic: str) -> str:
-    return chain.run(topic)
+    return chain.invoke({"topic": topic})
