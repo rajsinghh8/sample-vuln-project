@@ -1,5 +1,5 @@
-from langchain import OpenAI
-from langchain import LLMChain
+from langchain_community.llms import OpenAI
+from langchain.chains import LLMChain
 from langchain.prompts import PromptTemplate
 
 
