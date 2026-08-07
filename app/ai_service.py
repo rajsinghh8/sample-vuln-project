@@ -1,5 +1,5 @@
-from langchain import OpenAI
-from langchain import LLMChain
+from langchain.llms import OpenAI
+from langchain.chains import LLMChain
 from langchain.prompts import PromptTemplate
 
 
@@ -14,4 +14,4 @@ chain = LLMChain(llm=llm, prompt=prompt)
 
 
 def generate_article(topic: str) -> str:
-    return chain.run(topic)
+    return chain.run({"topic": topic})
